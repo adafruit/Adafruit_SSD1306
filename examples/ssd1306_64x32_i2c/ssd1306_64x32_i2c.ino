@@ -13,7 +13,7 @@
 
  Written by Limor Fried/Ladyada for Adafruit Industries,
  with contributions from the open source community.
- BSD license, check license.txt for more information
+ BSD license, check LICENSE for more information
  All text above, and the splash screen below must be
  included in any redistribution.
  **************************************************************************/
