@@ -1109,6 +1109,14 @@ void Adafruit_SSD1306::startscrollleft(uint8_t start, uint8_t stop) {
   TRANSACTION_END
 }
 
+/*!
+    @brief  Scroll the display right by one column.
+    @param  start
+            First row.
+    @param  stop
+            Last row.
+    @return None (void).
+*/
 void Adafruit_SSD1306::startscrollrightone(uint8_t start, uint8_t stop) {
   TRANSACTION_START
   static const uint8_t PROGMEM scrollList1a[] = {
@@ -1123,6 +1131,14 @@ void Adafruit_SSD1306::startscrollrightone(uint8_t start, uint8_t stop) {
   TRANSACTION_END
 }
 
+/*!
+    @brief  Scroll the display left by one column.
+    @param  start
+            First row.
+    @param  stop
+            Last row.
+    @return None (void).
+*/
 void Adafruit_SSD1306::startscrollleftone(uint8_t start, uint8_t stop) {
   TRANSACTION_START
   static const uint8_t PROGMEM scrollList2a[] = {
