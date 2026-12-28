@@ -1110,6 +1110,50 @@ void Adafruit_SSD1306::startscrollleft(uint8_t start, uint8_t stop) {
 }
 
 /*!
+    @brief  Scroll the display right by one column.
+    @param  start
+            First row.
+    @param  stop
+            Last row.
+    @return None (void).
+*/
+void Adafruit_SSD1306::scrollrightone(uint8_t start, uint8_t stop) {
+  TRANSACTION_START
+  static const uint8_t PROGMEM scrollList1a[] = {
+      SSD1306_RIGHT_HORIZONTAL_SCROLL_ONE, 0X00};
+  ssd1306_commandList(scrollList1a, sizeof(scrollList1a));
+  ssd1306_command1(start);
+  ssd1306_command1(0X00);
+  ssd1306_command1(stop);
+  static const uint8_t PROGMEM scrollList1b[] = {0X00, 0XFF,
+                                                 SSD1306_ACTIVATE_SCROLL};
+  ssd1306_commandList(scrollList1b, sizeof(scrollList1b));
+  TRANSACTION_END
+}
+
+/*!
+    @brief  Scroll the display left by one column.
+    @param  start
+            First row.
+    @param  stop
+            Last row.
+    @return None (void).
+*/
+void Adafruit_SSD1306::scrollleftone(uint8_t start, uint8_t stop) {
+  TRANSACTION_START
+  static const uint8_t PROGMEM scrollList2a[] = {
+      SSD1306_LEFT_HORIZONTAL_SCROLL_ONE, 0X00};
+  ssd1306_commandList(scrollList2a, sizeof(scrollList2a));
+  ssd1306_command1(start);
+  ssd1306_command1(0X00);
+  ssd1306_command1(stop);
+  static const uint8_t PROGMEM scrollList2b[] = {0X00, 0XFF,
+                                                 SSD1306_ACTIVATE_SCROLL};
+  ssd1306_commandList(scrollList2b, sizeof(scrollList2b));
+  TRANSACTION_END
+}
+
+/*!
     @brief  Activate a diagonal scroll for all or part of the display.
     @param  start
             First row.
