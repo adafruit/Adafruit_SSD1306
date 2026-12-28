@@ -164,8 +164,8 @@ public:
   virtual void drawFastVLine(int16_t x, int16_t y, int16_t h, uint16_t color);
   void startscrollright(uint8_t start, uint8_t stop);
   void startscrollleft(uint8_t start, uint8_t stop);
-  void startscrollrightone(uint8_t start, uint8_t stop);
-  void startscrollleftone(uint8_t start, uint8_t stop);
+  void scrollrightone(uint8_t start, uint8_t stop);
+  void scrollleftone(uint8_t start, uint8_t stop);
   void startscrolldiagright(uint8_t start, uint8_t stop);
   void startscrolldiagleft(uint8_t start, uint8_t stop);
   void stopscroll(void);
